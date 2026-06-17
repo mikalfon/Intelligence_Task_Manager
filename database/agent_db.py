@@ -42,7 +42,7 @@ class AgentDB:
 
         return agent
     
-    def update_agent(id, data):
+    def update_agent(self, id, data):
         conn = get_connection()
         cursor = conn.cursor()
 
@@ -54,4 +54,86 @@ class AgentDB:
 
         return agent
     
+
+
+
+    def deactivate_agent(self, id):
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute(
+            '''
+            UPDATE agents
+            SET is_active = False
+            WHERE id = %s;,
+            '''  (id,)
+            )        
     
+        conn.commit()
+        cursor.close()
+        conn.close()
+
+    
+
+    def increment_completed(self, id):
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute(
+            '''
+            UPDATE agents
+            SET completed_missions += 1
+            WHERE id = %s;,
+            '''  (id,)
+
+        )  
+
+        conn.commit()
+        cursor.close()
+        conn.close()
+
+
+    def increment_failed(self, id):
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute(
+            '''
+            UPDATE agents
+            SET completed_missions -= 1
+            WHERE id = %s;,
+            '''  (id,)
+
+        )  
+
+        conn.commit()
+        cursor.close()
+        conn.close()
+
+
+
+# def get_agent_performance(self, id):
+#         conn = get_connection()
+#         cursor = conn.cursor(dictionary=True)
+
+#         cursor.execute("SELECT completed_missions, failed_missions FROM agents WHERE id = %s", (id,))
+
+#         agent = cursor.fetchone()
+#         cursor.close()
+#         conn.close()
+
+#         return agent
+
+
+
+    def count_active_agents(self):
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+
+        cursor.execute("SELECT count (*) FROM agents WHERE is_active = True")
+
+        active_agents = cursor.fetchone()
+        cursor.close()
+        conn.close()
+
+        return active_agents
