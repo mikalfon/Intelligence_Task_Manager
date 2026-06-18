@@ -6,7 +6,6 @@ import logging
 from database import db_connection
 from routes import agent_routes
 from routes import mission_routes
-# from routes import report_routes
 
 
 
@@ -28,7 +27,6 @@ app = FastAPI()
 
 app.include_router(agent_routes.router, prefix="/agents")
 app.include_router(mission_routes.router, prefix="/missions")
-# app.include_router(report_routes.router, prefix="/reports")
 
 
 

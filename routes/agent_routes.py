@@ -7,6 +7,8 @@ router = APIRouter()
 agent = agent_db.AgentDB()
 
 
+
+
 @router.post("")
 def create_new_agent(data: dict):
     return agent.create_agent(data)
@@ -43,7 +45,9 @@ def deactivate_agent(id: int):
 
 
 
-# @router.get("/{id}/performance")
+@router.get("/{id}/performance") 
+def performance():
+    return {"message": "not ready"}
 
 
 

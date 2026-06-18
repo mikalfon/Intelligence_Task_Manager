@@ -121,3 +121,9 @@ After you have carefully read the program structure, I submit operating and runn
 ------------------------------------------------------
 
 day 2 start:
+
+Today we added:
+ 
+*basic logging
+*added try except routers
+*and fastAPI

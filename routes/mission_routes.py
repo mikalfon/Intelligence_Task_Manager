@@ -23,15 +23,29 @@ def get_mission_by_id(id: int):
 
 
 
-# @router.put("/{id}/assign/{agent_id}")
+@router.put("/{id}/assign/{agent_id}")
+def assign():
+    return {"message": "not ready"}
 
 
-# @router.put("/{id}/start")
+@router.put("/{id}/start")
+def start():
+    return {"message": "not ready"}
 
 
-# @router.put("/{id}/complete")
-# @router.put("/{id}/fail")
-# @router.put("/{id}/cancel")
+@router.put("/{id}/complete")
+def complete():
+    return {"message": "not ready"}
+
+
+@router.put("/{id}/fail")
+def fail():
+    return {"message": "not ready"}
+
+
+@router.put("/{id}/cancel")
+def cancelcancel():
+    return {"message": "not ready"}
 
 
 

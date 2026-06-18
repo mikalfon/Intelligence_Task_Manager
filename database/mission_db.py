@@ -59,18 +59,7 @@ class MissionDB:
 
 
     # def assign_mission(self, m_id, a_id):
-    #     conn = get_connection()
-    #     cursor = conn.cursor()
-
-    #     cursor.execute("UPDATE ... SET ... = ... WHERE id = %s;",  (id,))        
-    
-    #     conn.commit()
-    #     cursor.close()
-    #     conn.close()
-
-
     # def update_mission_status(self, id, status):
-
     # def get_open_missions_by_agent(self, id):
     # def count_all_missions(self):
     # def count_by_status(self, status):
