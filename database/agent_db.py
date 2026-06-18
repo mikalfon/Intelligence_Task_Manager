@@ -9,7 +9,8 @@ class AgentDB:
         cursor = conn.cursor()
 
         cursor.execute("INSERT INTO agents(name, specialty, agent_rank)VALUES(%s ,%s, %s)",(data["name"], data["specialty"], data["agent_rank"]), )
-        data = data
+        created = cursor.execute("SELECT * FROM agents ORDER BY id DESC LIMIT 1; ")
+    
  
 
 
@@ -17,8 +18,7 @@ class AgentDB:
         cursor.close()
         conn.close()
 
-        return {"message": "sucsecfuly created"}
-
+        return {"sucsecfuly created": created}
 
 
     def get_all_agents(self):
@@ -40,7 +40,7 @@ class AgentDB:
         cursor = conn.cursor(dictionary=True)
 
         cursor.execute("SELECT * FROM agents WHERE id = %s", (id,))
-
+        
         agent = cursor.fetchone()
         cursor.close()
         conn.close()
@@ -127,9 +127,9 @@ class AgentDB:
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
 
-        cursor.execute("SELECT count(*) FROM agents WHERE is_active = True")
+        cursor.execute("SELECT count(*) as active_agent FROM agents WHERE is_active = True")
 
-        active_agents = cursor.fetchone()
+        active_agents = cursor.fetchall()
         cursor.close()
         conn.close()
 

@@ -1,8 +1,11 @@
 from fastapi import APIRouter
+
+
 from database import agent_db
 
 router = APIRouter()
 agent = agent_db.AgentDB()
+
 
 @router.post("")
 def create_new_agent(data: dict):
