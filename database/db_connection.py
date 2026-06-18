@@ -65,3 +65,4 @@ assigned_agent_id INT
 
 
 
+# {"name" : "vvvv" , "specialty": "hhh", "is_active"  : False, "completed_missions"  : 2, "failed_missions"  : 1, "agent_rank" :"ddd" }

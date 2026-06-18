@@ -1,17 +1,23 @@
-from db_connection import get_connection
+from database.db_connection import get_connection
+
 
 class AgentDB:
 
 
-    def create_agent(self, data):
+    def create_agent(self, data: dict):
         conn = get_connection()
         cursor = conn.cursor()
 
-        cursor.execute("INSERT INTO agents(name, specialty, agent_rank)VALUES(%s ,%s, %s)",(data["name"], data["specialty"], data["agent_rank"]))
-    
+        cursor.execute("INSERT INTO agents(name, specialty, agent_rank)VALUES(%s ,%s, %s)",(data["name"], data["specialty"], data["agent_rank"]), )
+        data = data
+ 
+
+
         conn.commit()
         cursor.close()
         conn.close()
+
+        return {"message": "sucsecfuly created"}
 
 
 
@@ -29,7 +35,7 @@ class AgentDB:
 
 
 
-    def get_agent_by_id(self, id):
+    def get_agent_by_id(self, id: int):
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
 
@@ -41,37 +47,34 @@ class AgentDB:
 
         return agent
     
-    def update_agent(self, id, data):
+
+    # *
+    def update_agent(self, data: dict ,id: int):
         conn = get_connection()
         cursor = conn.cursor()
 
-        cursor.execute("UPDATE agents SET(name , specialty, is_active, completed_missions, failed_missions, agent_rank) VALUE (%s, %s, %s, %s, %s, %s) WHERE id = %s;",(data["name"], data["specialty"], data["agent_rank"], id,))
-
-        agent = cursor.fetchone()
+        cursor.execute("UPDATE agents SET name = %s , specialty  = %s, is_active  = %s, completed_missions  = %s, failed_missions  = %s, agent_rank  = %s WHERE id = %s;",(data["name"], data["specialty"], data["is_active"], data["completed_missions"],data["failed_missions"],data["agent_rank"], id))
+        conn.commit()
+        
         cursor.close()
         conn.close()
 
-        return agent
+        return {"message": "sucsecfuly updated"}
     
 
 
 
-    def deactivate_agent(self, id):
+    def deactivate_agent(self, id: int):
         conn = get_connection()
         cursor = conn.cursor()
 
-        cursor.execute(
-            '''
-            UPDATE agents
-            SET is_active = False
-            WHERE id = %s;,
-            '''  (id,)
-            )        
+        cursor.execute("UPDATE agents SET is_active = False WHERE id = %s;",  (id,))        
     
         conn.commit()
         cursor.close()
         conn.close()
 
+        return {"message": "deactivate sucsecfuly"}
     
 
     def increment_completed(self, id):
@@ -96,12 +99,7 @@ class AgentDB:
         conn = get_connection()
         cursor = conn.cursor()
 
-        cursor.execute(
-            '''
-            UPDATE agents
-            SET completed_missions -= 1
-            WHERE id = %s;,
-            '''  (id,)
+        cursor.execute("UPDATE agents SET completed_missions = completed_missions + 1 WHERE id = %s;",(id,)
 
         )  
 
@@ -129,7 +127,7 @@ class AgentDB:
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
 
-        cursor.execute("SELECT count (*) FROM agents WHERE is_active = True")
+        cursor.execute("SELECT count(*) FROM agents WHERE is_active = True")
 
         active_agents = cursor.fetchone()
         cursor.close()

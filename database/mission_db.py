@@ -2,3 +2,31 @@ import mysql.connector
 from db_connection import get_connection
 
 
+class MissionDB:
+
+    def create_mission(self, data: dict):
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("INSERT INTO missions(title, description, location, difficulty, importance )VALUES(%s ,%s, %s,%s,%s)",(data["title"], data["description"], data["location"],  data["difficulty"], data["importance"]) )
+        created = cursor.execute("select * from mission ")
+    
+        conn.commit()
+        cursor.close()
+        conn.close()
+
+        return {"sucsecfuly created": created}
+    
+
+
+
+    # def get_all_missions(self):
+    # def get_mission_by_id(self, id):
+    # def assign_mission(self, m_id, a_id):
+    # def update_mission_status(self, id, status):
+    # def get_open_missions_by_agent(self, id):
+    # def count_all_missions(self):
+    # def count_by_status(self, status):
+    # def count_open_missions(self):
+    # def count_open_missions(self):
+    # def get_top_agent(self):
