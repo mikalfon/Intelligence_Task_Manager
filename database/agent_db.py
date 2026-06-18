@@ -1,4 +1,3 @@
-import mysql.connector
 from db_connection import get_connection
 
 class AgentDB:
@@ -46,7 +45,7 @@ class AgentDB:
         conn = get_connection()
         cursor = conn.cursor()
 
-        cursor.execute("UPDATE agents SET(name , specialty, is_active, completed_missions, failed_missions, agent_rank) VALUE (%s, %s, %s, %s, %s, %s) WHERE id = %s;",(data["name"], data["specialty"], data["agent_rank"]), (id,))
+        cursor.execute("UPDATE agents SET(name , specialty, is_active, completed_missions, failed_missions, agent_rank) VALUE (%s, %s, %s, %s, %s, %s) WHERE id = %s;",(data["name"], data["specialty"], data["agent_rank"], id,))
 
         agent = cursor.fetchone()
         cursor.close()

@@ -9,14 +9,14 @@ def get_connection():
         database='Intelligence_db'
         )
 
-def create_database():
-    conn = get_connection()
-    cursor = conn.cursor()
+# def create_database():
+#     conn = get_connection()
+#     cursor = conn.cursor()
 
-    cursor.execute("docker run -d --name intelligence-mysql -e MYSQL_ROOT_PASSWORD=1234 -e MYSQL_DATABASE=Intelligence_db -p 3306:3306 mysql:8.0")
-    conn.commit()
-    cursor.close()
-    conn.close()
+#     cursor.execute("docker run -d --name intelligence-mysql -e MYSQL_ROOT_PASSWORD=1234 -e MYSQL_DATABASE=Intelligence_db -p 3306:3306 mysql:8.0")
+#     conn.commit()
+#     cursor.close()
+#     conn.close()
 
 
 def create_tables():
@@ -45,7 +45,7 @@ agent_rank VARCHAR(50)
 CREATE TABLE IF NOT EXISTS missions (
 id int AUTO_INCREMENT PRIMARY KEY, 
 title VARCHAR(50),
-description TEXT (200),
+description TEXT,
 location VARCHAR(200),
 difficulty INT ,
 importance INT,
