@@ -116,5 +116,8 @@ After you have carefully read the program structure, I submit operating and runn
 
     --> Database NAME: Intelligence_db
 
-2. uvicorn main:app --reload   
+2. uvicorn main:app --reload  
 
+------------------------------------------------------
+
+day 2 start:
