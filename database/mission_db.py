@@ -20,8 +20,24 @@ class MissionDB:
 
 
 
-    # def get_all_missions(self):
-    # def get_mission_by_id(self, id):
+    def get_all_missions(self):
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+
+        cursor.execute("SELECT * FROM missions")
+
+        all_missions = cursor.fetchall()
+        cursor.close()
+        conn.close()
+
+        return all_missions
+
+    def get_mission_by_id(self, id):
+        
+
+
+
+
     # def assign_mission(self, m_id, a_id):
     # def update_mission_status(self, id, status):
     # def get_open_missions_by_agent(self, id):
